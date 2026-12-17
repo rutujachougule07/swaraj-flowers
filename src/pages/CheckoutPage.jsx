@@ -6,7 +6,6 @@ import { BRANCHES, detectBranchByPincode } from '../data/branches';
 import { GOA_SHOP_COORDS, checkGoaDeliveryDistance } from '../utils/goaDeliveryCheck';
 import {
   ShieldCheck,
-  Truck,
   CreditCard,
   Banknote,
   Check,
@@ -16,9 +15,20 @@ import {
   Heart
 } from 'lucide-react';
 
+const RAZORPAY_API_BASE_URL = import.meta.env.PROD
+  ? 'https://swaraj-flowers.vercel.app/api/razorpay'
+  : '/api/razorpay';
+
+const getCheckoutItemImage = (item, products) => {
+  if (item.customOptions?.previewImage) return item.customOptions.previewImage;
+  const productImage = products.find((product) => product.id === item.id)?.images?.[0];
+  return productImage || item.image || item.images?.[0] || '/images/flowers/mixed-flowers/orchid-phalaenopsis-1.jpg';
+};
+
 export const CheckoutPage = () => {
   const {
     cart,
+    allProducts,
     cartSubtotal,
     cartTotal,
     shippingFee,
@@ -172,7 +182,7 @@ export const CheckoutPage = () => {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/razorpay/create-order', {
+      const response = await fetch(`${RAZORPAY_API_BASE_URL}/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -239,7 +249,7 @@ export const CheckoutPage = () => {
         theme: { color: '#496b54' },
         handler: async (paymentResponse) => {
           try {
-            const verificationResponse = await fetch('/api/razorpay/verify-payment', {
+            const verificationResponse = await fetch(`${RAZORPAY_API_BASE_URL}/verify-payment`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ orderId: orderData.order.id, ...paymentResponse })
@@ -453,9 +463,6 @@ export const CheckoutPage = () => {
                     <option value="Sunset Evening (5:00 PM - 8:00 PM)">
                       Sunset Evening (5:00 PM - 8:00 PM)
                     </option>
-                    <option value="Midnight Surprise (11:00 PM - 12:00 AM)">
-                      Midnight Surprise (11:00 PM - 12:00 AM)
-                    </option>
                   </select>
                 </div>
               </div>
@@ -557,7 +564,11 @@ export const CheckoutPage = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.5rem', maxHeight: '240px', overflowY: 'auto' }}>
               {displayItems.map((item) => (
                 <div key={item.cartKey || item.id} style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
-                  <img src={item.image || item.images?.[0] || '/images/flowers/mixed-flowers/orchid-phalaenopsis-1.jpg'} alt={item.name} style={{ width: '45px', height: '55px', objectFit: 'cover', borderRadius: '4px' }} />
+                  <img
+                    src={getCheckoutItemImage(item, allProducts)}
+                    alt={item.name}
+                    style={{ width: '45px', height: '55px', objectFit: 'cover', borderRadius: '4px' }}
+                  />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)' }}>
                       {item.name}
@@ -609,15 +620,6 @@ export const CheckoutPage = () => {
                 </>
               )}
             </button>
-
-            <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <ShieldCheck size={14} color="var(--accent-gold)" /> 7-Day Bloom Vase-Life Guarantee
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <Truck size={14} color="var(--accent-primary)" /> Temperature-Controlled Express Delivery
-              </div>
-            </div>
           </div>
         </form>
       </div>

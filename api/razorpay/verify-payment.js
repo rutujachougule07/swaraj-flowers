@@ -1,8 +1,13 @@
 import crypto from 'crypto';
+import { handleCors } from '../../server/cors.js';
 
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
 
 export default async function handler(req, res) {
+  if (handleCors(req, res)) {
+    return res.status(204).end();
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
