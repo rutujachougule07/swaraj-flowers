@@ -409,9 +409,6 @@ export const CustomizerPage = () => {
                     <option value="Sunset Evening (5:00 PM - 8:00 PM)">
                       Sunset Evening (5:00 PM - 8:00 PM)
                     </option>
-                    <option value="Midnight Surprise (11:00 PM - 12:00 AM)">
-                      Midnight Surprise (11:00 PM - 12:00 AM)
-                    </option>
                   </select>
                 </div>
               </div>

@@ -49,30 +49,18 @@ export const CheckoutPage = () => {
   const location = useLocation();
   const buyNowItem = location.state?.buyNowItem || null;
   const checkoutItems = buyNowItem ? [buyNowItem] : cart;
-  const checkoutSignature = JSON.stringify({
-    branch: selectedBranch,
-    coupon: buyNowItem ? null : coupon?.code || null,
-    items: checkoutItems.map((item) => ({
-      id: item.id,
-      quantity: item.quantity,
-      price: item.price,
-      customized: Boolean(item.customOptions)
-    }))
-  });
-  const [acceptedPricing, setAcceptedPricing] = useState(null);
-  const serverPricing = acceptedPricing?.signature === checkoutSignature ? acceptedPricing.order : null;
-  const displayItems = serverPricing?.items || checkoutItems;
+  const displayItems = checkoutItems;
   const calculatedSubtotal = buyNowItem
     ? Number(buyNowItem.price || 0) * Number(buyNowItem.quantity || 1)
     : cartSubtotal;
-  const displaySubtotal = serverPricing?.subtotal ?? calculatedSubtotal;
-  const displayDiscount = serverPricing?.discount ?? (buyNowItem ? 0 : discountAmount);
+  const displaySubtotal = calculatedSubtotal;
+  const displayDiscount = buyNowItem ? 0 : discountAmount;
   const calculatedShipping = checkoutItems.reduce(
     (sum, it) => sum + Number(it.deliveryCharges || 0) * Number(it.quantity || 1),
     0
   );
-  const displayShipping = serverPricing?.deliveryFee ?? calculatedShipping;
-  const displayTotal = serverPricing?.total ?? (Math.max(0, displaySubtotal - displayDiscount) + displayShipping);
+  const displayShipping = calculatedShipping;
+  const displayTotal = Math.max(0, displaySubtotal - displayDiscount) + displayShipping;
 
   useEffect(() => {
     if (checkoutItems.length > 0 && !user) {
@@ -215,9 +203,11 @@ export const CheckoutPage = () => {
       }
 
       if (Math.abs(orderData.order.total - displayTotal) > 0.005) {
-        setAcceptedPricing({ signature: checkoutSignature, order: orderData.order });
         setIsSubmitting(false);
-        showToast('Product or delivery prices changed. Review the updated total, then tap Pay again.', 'info');
+        showToast(
+          'Payment total does not match your cart. Online payment was stopped to prevent an incorrect charge.',
+          'error'
+        );
         return;
       }
 

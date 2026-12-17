@@ -2,6 +2,7 @@ import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { getStorage } from 'firebase-admin/storage';
+import { readFileSync } from 'node:fs';
 
 let firestore;
 let adminApp;
@@ -14,9 +15,12 @@ function getAdminApp() {
     return adminApp;
   }
 
-  const credentialsJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  const credentialsJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+    (process.env.FIREBASE_SERVICE_ACCOUNT_FILE
+      ? readFileSync(process.env.FIREBASE_SERVICE_ACCOUNT_FILE, 'utf8')
+      : '');
   if (!credentialsJson) {
-    throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not configured.');
+    throw new Error('Firebase service-account credentials are not configured.');
   }
 
   let credentials;

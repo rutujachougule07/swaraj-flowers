@@ -721,7 +721,7 @@ export const AppProvider = ({ children }) => {
   // User Authentication state (starts signed out until customer signs in)
   const [user, setUser] = useState(() => {
     try {
-      const saved = localStorage.getItem('swaraj_user_v1');
+      const saved = localStorage.getItem('swaraj_user_v1') || localStorage.getItem('swaraj_user_session');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -854,6 +854,7 @@ export const AppProvider = ({ children }) => {
     setUser(null);
     try {
       localStorage.removeItem('swaraj_user_v1');
+      localStorage.removeItem('swaraj_user_session');
       localStorage.removeItem('magnolia_user');
     } catch (e) {
       console.error(e);
@@ -1169,7 +1170,6 @@ export const AppProvider = ({ children }) => {
       syncKey('swaraj_orders_v2');
       syncKey('swaraj_subscribers');
       syncKey('swaraj_coupons');
-      syncKey('swaraj_products_v5');
       syncKey('swaraj_categories_v3');
       syncKey('swaraj_subcategories_v2');
       syncKey('swaraj_occasions_v1');
@@ -1644,7 +1644,8 @@ export const AppProvider = ({ children }) => {
       };
       setUser(profile);
       try {
-        localStorage.setItem('swaraj_user_session', JSON.stringify(profile));
+        localStorage.setItem('swaraj_user_v1', JSON.stringify(profile));
+        localStorage.removeItem('swaraj_user_session');
       } catch (e) {
         console.error(e);
       }
