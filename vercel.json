@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    { "source": "/shop", "destination": "/" },
+    { "source": "/products", "destination": "/" },
+    { "source": "/categories", "destination": "/" },
+    { "source": "/product/:id", "destination": "/" },
+    { "source": "/customize", "destination": "/" },
+    { "source": "/customized-flowers", "destination": "/" },
+    { "source": "/cart", "destination": "/" },
+    { "source": "/checkout", "destination": "/" },
+    { "source": "/order-success/:orderId", "destination": "/" },
+    { "source": "/wishlist", "destination": "/" },
+    { "source": "/account", "destination": "/" },
+    { "source": "/orders", "destination": "/" },
+    { "source": "/about", "destination": "/" },
+    { "source": "/contact", "destination": "/" },
+    { "source": "/blog", "destination": "/" },
+    { "source": "/admin", "destination": "/" },
+    { "source": "/admin/login", "destination": "/" }
+  ]
+}
