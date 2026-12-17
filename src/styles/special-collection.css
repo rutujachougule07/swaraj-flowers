@@ -1,0 +1,241 @@
+/* Benefits Strip - Swaraj Florist Soft Baby Pink Reproduction */
+.benefits-strip-section {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+  padding: 1.8rem 0;
+}
+
+.benefits-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.benefit-icon-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(183, 110, 121, 0.25);
+}
+
+.benefit-svg-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.benefit-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.benefit-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.2;
+}
+
+.benefit-item-description {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* About Us Editorial Section - Swaraj Florist Pure White & Rose-Brown */
+.about-editorial-section {
+  background-color: var(--bg-section);
+  border-bottom: 1px solid var(--border-color);
+  padding: 6.5rem 0;
+  width: 100%;
+}
+
+.about-editorial-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* Left Collage */
+.about-collage-col {
+  display: flex;
+  justify-content: center;
+}
+
+.florist-collage-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.collage-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 24px rgba(89, 59, 67, 0.08);
+}
+
+.collage-frame-main {
+  flex: 1.35;
+  height: 400px;
+}
+
+.collage-supporting-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.collage-frame-top {
+  height: 230px;
+}
+
+.collage-frame-bottom {
+  flex: 1;
+}
+
+.collage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collage-frame:hover .collage-img {
+  transform: scale(1.03);
+}
+
+/* Right Narrative */
+.about-narrative-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.about-main-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-body-paragraph {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #4C373D;
+  margin-bottom: 1.2rem;
+  max-width: 520px;
+}
+
+.about-body-paragraph.secondary {
+  color: var(--text-muted);
+  margin-bottom: 2.2rem;
+}
+
+.about-action-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.about-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--btn-bg);
+  border-bottom: 1px solid var(--btn-bg);
+  padding-bottom: 3px;
+  transition: var(--transition-smooth);
+}
+
+.about-story-link:hover {
+  gap: 0.9rem;
+  color: var(--btn-bg-hover);
+  border-bottom-color: var(--btn-bg-hover);
+}
+
+.story-arrow {
+  transition: transform 0.2s ease;
+}
+
+.about-story-link:hover .story-arrow {
+  transform: translateX(3px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .benefits-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .about-editorial-container {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .about-collage-col {
+    justify-content: flex-start;
+  }
+
+  .florist-collage-grid {
+    max-width: 100%;
+  }
+
+  .collage-frame-main {
+    height: 320px;
+  }
+}

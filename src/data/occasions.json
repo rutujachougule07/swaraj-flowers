@@ -1,0 +1,50 @@
+[
+  {
+    "id": "birthday",
+    "name": "Birthday",
+    "slug": "birthday",
+    "tagline": "Joyful Florals & Radiant Celebration",
+    "image": "/images/flowers/pink-flower-bouquets/pink-double-tulips-1.jpg",
+    "size": "large"
+  },
+  {
+    "id": "anniversary",
+    "name": "Anniversary & Chocolates",
+    "slug": "anniversary",
+    "tagline": "Enduring Devotion & Velvet Roses",
+    "image": "/images/flowers/rose-bouquets/red-velvet-roses-1.jpg",
+    "size": "tall"
+  },
+  {
+    "id": "wedding",
+    "name": "Wedding",
+    "slug": "wedding",
+    "tagline": "Pure White Lilies & Ethereal Stems",
+    "image": "/images/flowers/wedding-flowers/bridal-lily-bouquet-1.jpg",
+    "size": "wide"
+  },
+  {
+    "id": "romantic-flowers",
+    "name": "Romantic Flowers",
+    "slug": "romantic-flowers",
+    "tagline": "Passionate Crimson & Intimate Petals",
+    "image": "/images/flowers/rose-bouquets/blush-juliet-roses-1.jpg",
+    "size": "medium"
+  },
+  {
+    "id": "congratulations",
+    "name": "Congratulations",
+    "slug": "congratulations",
+    "tagline": "Triumphant Orchids & Sunlit Stems",
+    "image": "/images/flowers/mixed-flowers/orchid-phalaenopsis-1.jpg",
+    "size": "medium"
+  },
+  {
+    "id": "special-gifts",
+    "name": "Special Gifts",
+    "slug": "special-gifts",
+    "tagline": "Artisanal Keepsakes & Bespoke Commissions",
+    "image": "/images/flowers/flower-baskets/willow-flower-basket-1.jpg",
+    "size": "tall"
+  }
+]

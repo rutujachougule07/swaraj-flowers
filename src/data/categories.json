@@ -1,0 +1,79 @@
+[
+  {
+    "id": "birthday",
+    "name": "Birthday",
+    "slug": "birthday",
+    "subtitle": "Joyful Blooms & Radiant Surprises",
+    "flowerType": "Birthday Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 5,
+    "image": "/images/flowers/pink-flower-bouquets/pink-double-tulips-1.jpg",
+    "description": "Vibrant roses, double tulips, carnations, daisies, and cheerful birthday arrangements."
+  },
+  {
+    "id": "anniversary",
+    "name": "Anniversary",
+    "slug": "anniversary",
+    "subtitle": "Timeless Romance & Heritage Roses",
+    "flowerType": "Anniversary Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 5,
+    "image": "/images/decor/anniversaries-decor/anniversaries-decor-1.jpg",
+    "description": "Velvet crimson roses, romantic candlelit arrangements, and anniversary keepsakes."
+  },
+  {
+    "id": "wedding",
+    "name": "Wedding",
+    "slug": "wedding",
+    "subtitle": "Bridal Bouquets & Grand Floral Decor",
+    "flowerType": "Wedding Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 5,
+    "image": "/images/decor/weddings-decor/weddings-decor-1.jpg",
+    "description": "Bridal bouquets, mandap & stage florals, and reception centerpieces."
+  },
+  {
+    "id": "for-someone-special",
+    "name": "For Someone Special",
+    "slug": "for-someone-special",
+    "subtitle": "Valentine's Day Bouquets & Romantic Gestures",
+    "flowerType": "Romantic Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 5,
+    "image": "/images/categories/for-someone-special.png",
+    "description": "Valentine's Day bouquets, velvet red roses, and heartfelt floral surprises."
+  },
+  {
+    "id": "chocolate-teddy-bouquets",
+    "name": "Chocolate & Teddy Bouquets",
+    "slug": "chocolate-teddy-bouquets",
+    "subtitle": "Sweet Treats, Plush Teddies & Fresh Blooms",
+    "flowerType": "Gift Bouquets",
+    "branches": ["goa", "sangli"],
+    "itemCount": 5,
+    "image": "/images/flowers/rose-bouquets/blush-garden-roses-1.jpg",
+    "description": "Artisanal chocolate bouquets, cuddly teddy combos, and sweet floral hampers."
+  },
+  {
+    "id": "condolence",
+    "name": "Condolence",
+    "slug": "condolence",
+    "subtitle": "Wreaths & White Flower Bouquets",
+    "flowerType": "Sympathy Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 10,
+    "image": "/images/flowers/white-flower-bouquets/white-chrysanthemums-1.jpg",
+    "description": "Respectful funeral wreaths and serene white flower bouquets for condolence."
+  },
+  {
+    "id": "other-occasions",
+    "name": "Other Occasions",
+    "slug": "other-occasions",
+    "subtitle": "Mother's Day, Father's Day & Teacher's Day",
+    "flowerType": "Occasion Florals",
+    "branches": ["goa", "sangli"],
+    "itemCount": 15,
+    "image": "/images/flowers/mixed-flowers/orchid-phalaenopsis-1.jpg",
+    "description": "Thoughtful bouquets for Mother's Day, Father's Day, and Teacher's Day."
+  }
+]

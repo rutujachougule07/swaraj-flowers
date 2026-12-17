@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e3a1" />
+      <stop offset="50%" stop-color="#d4a84f" />
+      <stop offset="100%" stop-color="#f0d27a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Lotus / Floral Crown -->
+  <g transform="translate(180, 38)" fill="url(#goldGrad)">
+    <path d="M0,-28 C6,-18 8,-8 0,0 C-8,-8 -6,-18 0,-28 Z" />
+    <path d="M-4,-2 C-16,-10 -24,-22 -18,-30 C-10,-24 -4,-14 -4,-2 Z" opacity="0.92" />
+    <path d="M4,-2 C16,-10 24,-22 18,-30 C10,-24 4,-14 4,-2 Z" opacity="0.92" />
+    <path d="M-8,0 C-24,-4 -36,-14 -34,-24 C-22,-18 -12,-10 -8,0 Z" opacity="0.82" />
+    <path d="M8,0 C24,-4 36,-14 34,-24 C22,-18 12,-10 8,0 Z" opacity="0.82" />
+    <circle cx="0" cy="-16" r="2.2" fill="#d94f4f" />
+  </g>
+
+  <!-- SWARAJ -->
+  <text x="180" y="78" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" letter-spacing="4" fill="url(#goldGrad)">
+    SWARAJ
+  </text>
+
+  <!-- FLORIST 'N' FLOWER DECORATORS -->
+  <text x="180" y="100" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="2.8" fill="#f2e9dc">
+    FLORIST &apos;N&apos; FLOWER DECORATORS
+  </text>
+
+  <!-- Decorative Divider -->
+  <line x1="72" y1="113" x2="162" y2="113" stroke="url(#goldGrad)" stroke-width="1" opacity="0.85" />
+  <circle cx="180" cy="113" r="2.5" fill="url(#goldGrad)" />
+  <line x1="198" y1="113" x2="288" y2="113" stroke="url(#goldGrad)" stroke-width="1" opacity="0.85" />
+
+  <!-- ESTABLISHED 1999 -->
+  <text x="180" y="132" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.5" fill="url(#goldGrad)">
+    ESTABLISHED 1999
+  </text>
+</svg>

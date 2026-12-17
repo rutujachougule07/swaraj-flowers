@@ -1,0 +1,437 @@
+/* Swaraj Florist - Luxury White & Soft Pink Editorial Hero Section (Exact Reference Layout) */
+.hero-editorial-section {
+  background-color: var(--bg-hero);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-bottom: 1px solid var(--border-color);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Centered Slow-Reveal Welcome Banner with Baby Pink Effect */
+.hero-welcome-banner {
+  width: 100%;
+  padding: 2.75rem 1.5rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 192, 214, 0.45) 0%, rgba(255, 224, 235, 0.35) 38%, rgba(255, 245, 248, 0.85) 75%, var(--bg-hero) 100%);
+  border-bottom: 1px solid rgba(244, 194, 212, 0.35);
+}
+
+.hero-welcome-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 0.75rem;
+  opacity: 0;
+  animation: swarajSlowFadeUp 1.2s ease-out 0.15s forwards;
+}
+
+.hero-welcome-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  animation: swarajSlowFadeUp 1.5s ease-out 0.45s forwards;
+}
+
+.hero-welcome-logo {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 24px rgba(219, 130, 160, 0.22));
+}
+
+.hero-welcome-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.4rem;
+  opacity: 0;
+  animation: swarajSlowFadeUp 1.5s ease-out 0.75s forwards;
+}
+
+.hero-welcome-tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: var(--text-secondary);
+  margin: 0;
+  opacity: 0;
+  animation: swarajSlowFadeUp 1.6s ease-out 1.05s forwards;
+}
+
+@keyframes swarajSlowFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-welcome-banner {
+    padding: 2rem 1rem 1.5rem;
+  }
+  .hero-welcome-logo {
+    height: 110px;
+  }
+}
+
+.hero-canvas-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem 3.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 0.85fr;
+  align-items: center;
+  position: relative;
+  min-height: 480px;
+}
+
+/* Left Section: Typography */
+.hero-left-col {
+  z-index: 5;
+  position: relative;
+}
+
+.hero-main-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.3vw, 3.75rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-main-description {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 370px;
+  margin-top: 1.4rem;
+  margin-bottom: 1.8rem;
+  font-weight: 400;
+}
+
+.hero-action-row {
+  display: flex;
+  align-items: center;
+}
+
+.hero-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--btn-text);
+  background-color: var(--btn-bg);
+  border: 1px solid var(--btn-bg);
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.85rem;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(183, 110, 121, 0.25);
+  text-decoration: none;
+}
+
+.hero-explore-btn:hover {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(183, 110, 121, 0.35);
+}
+
+.hero-btn-arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero-explore-btn:hover .hero-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Center Section: Transparent White & Soft Pink Flower */
+.hero-center-col {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 440px;
+  height: 95%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-flower-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-daisy-image {
+  max-width: 100%;
+  max-height: 500px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 15px 30px rgba(183, 110, 121, 0.1));
+  animation: subtleFloat 7s ease-in-out infinite alternate;
+}
+
+@keyframes subtleFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-6px) rotate(0.4deg);
+  }
+}
+
+/* Right Section: Polaroid Featured Product Card */
+.hero-right-col {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 6;
+  position: relative;
+}
+
+.hero-polaroid-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Circular Rotating Dusty Rose Botanical Badge */
+.polaroid-botanical-badge {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(183, 110, 121, 0.3);
+  user-select: none;
+  pointer-events: none;
+}
+
+.badge-svg-rotate {
+  width: 100%;
+  height: 100%;
+  animation: badgeSpin 22s linear infinite;
+}
+
+@keyframes badgeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge-curved-text {
+  font-family: var(--font-sans);
+  font-size: 8.8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  fill: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.badge-center-star {
+  position: absolute;
+  color: #FFFFFF;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Polaroid Card */
+.hero-polaroid-card {
+  background-color: #FFFFFF;
+  padding: 10px 10px 14px 10px;
+  width: 185px;
+  border-radius: 0;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 30px rgba(89, 59, 67, 0.08);
+  transform: rotate(4deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.hero-polaroid-card:hover {
+  transform: rotate(1deg) translateY(-3px);
+  box-shadow: 0 16px 36px rgba(183, 110, 121, 0.18);
+}
+
+.polaroid-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  overflow: hidden;
+  background-color: #FFF0F3;
+}
+
+.polaroid-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-polaroid-card:hover .polaroid-photo-img {
+  transform: scale(1.04);
+}
+
+.polaroid-quick-buy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(183, 110, 121, 0.95);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.polaroid-photo-frame:hover .polaroid-quick-buy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.polaroid-caption-area {
+  padding-top: 10px;
+}
+
+.polaroid-item-name {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.polaroid-item-name:hover {
+  color: var(--btn-bg);
+}
+
+.polaroid-pricing-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.polaroid-price-inr {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--btn-bg);
+}
+
+.polaroid-price-usd {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .hero-canvas-container {
+    grid-template-columns: 1fr 0.8fr;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-center-col {
+    left: auto;
+    right: 220px;
+    transform: none;
+    width: 360px;
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-canvas-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    min-height: auto;
+    padding: 2.5rem 1.25rem 3rem 1.25rem;
+  }
+
+  .hero-center-col {
+    position: relative;
+    left: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    height: 320px;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-daisy-image {
+    max-height: 320px;
+  }
+
+  .hero-right-col {
+    justify-content: center;
+  }
+
+  .hero-polaroid-card {
+    width: 210px;
+  }
+
+  .polaroid-photo-frame {
+    height: 200px;
+  }
+}

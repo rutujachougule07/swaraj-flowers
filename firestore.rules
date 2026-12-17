@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isBranchAdmin() {
+      return request.auth != null
+        && request.auth.token.admin == true
+        && request.auth.token.role == 'branch_admin'
+        && request.auth.token.branch in ['goa', 'sangli'];
+    }
+
+    function branch() {
+      return request.auth.token.branch;
+    }
+
+    function ownsNewProduct() {
+      return isBranchAdmin()
+        && request.resource.data.get('ownerBranch', '') == branch()
+        && request.resource.data.get('branches', []) == [branch()];
+    }
+
+    function ownsExistingProduct() {
+      return isBranchAdmin()
+        && resource.data.get('ownerBranch', '') == branch();
+    }
+
+    function landingOtherBranchUnchanged() {
+      let otherBranch = branch() == 'goa' ? 'sangli' : 'goa';
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['landingConfig'])
+        || request.resource.data.get('landingConfig', {}).get('branches', {}).get(otherBranch, {})
+          == resource.data.get('landingConfig', {}).get('branches', {}).get(otherBranch, {});
+    }
+
+    match /store/{categoryId} {
+      allow read: if true;
+      allow create, update, delete: if isBranchAdmin();
+
+      match /products/{productId} {
+        allow read: if true;
+        allow create: if ownsNewProduct();
+        allow update: if ownsExistingProduct()
+          && request.resource.data.get('ownerBranch', '') == branch()
+          && request.resource.data.get('branches', []) == [branch()];
+        allow delete: if ownsExistingProduct();
+      }
+
+      match /subcategories/{subcategoryId} {
+        allow read: if true;
+        allow create, update, delete: if isBranchAdmin();
+
+        match /products/{productId} {
+          allow read: if true;
+          allow create: if ownsNewProduct();
+          allow update: if ownsExistingProduct()
+            && request.resource.data.get('ownerBranch', '') == branch()
+            && request.resource.data.get('branches', []) == [branch()];
+          allow delete: if ownsExistingProduct();
+        }
+      }
+    }
+
+    match /siteConfig/{configId} {
+      allow read: if true;
+      allow create: if isBranchAdmin();
+      allow update: if isBranchAdmin() && landingOtherBranchUnchanged();
+      allow delete: if isBranchAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if request.resource.data.get('branch', '') in ['goa', 'sangli']
+        && request.resource.data.get('items', []) is list
+        && request.resource.data.get('total', 0) is number;
+      allow read: if isBranchAdmin() && resource.data.get('branch', 'goa') == branch();
+      allow update: if isBranchAdmin()
+        && resource.data.get('branch', 'goa') == branch()
+        && request.resource.data.get('branch', 'goa') == branch()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isBranchAdmin() && resource.data.get('branch', 'goa') == branch();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.get('branch', '') in ['goa', 'sangli']
+        && request.resource.data.get('email', '') is string;
+      allow read: if isBranchAdmin() && resource.data.get('branch', 'goa') == branch();
+      allow update: if isBranchAdmin()
+        && resource.data.get('branch', 'goa') == branch()
+        && request.resource.data.get('branch', 'goa') == branch()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isBranchAdmin() && resource.data.get('branch', 'goa') == branch();
+    }
+
+    match /subscribers/{subscriberId} {
+      allow create: if request.resource.data.get('email', '') is string;
+      allow read, update, delete: if isBranchAdmin();
+    }
+
+    match /customers/{customerId} {
+      allow create: if request.auth != null
+        && request.resource.data.get('email', '') == request.auth.token.email;
+      allow read: if request.auth != null
+        && resource.data.get('email', '') == request.auth.token.email;
+      allow update: if request.auth != null
+        && resource.data.get('email', '') == request.auth.token.email
+        && request.resource.data.get('email', '') == request.auth.token.email;
+      allow delete: if request.auth != null
+        && resource.data.get('email', '') == request.auth.token.email;
+    }
+  }
+}

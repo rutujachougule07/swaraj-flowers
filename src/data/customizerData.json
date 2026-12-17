@@ -1,0 +1,184 @@
+{
+  "flowerTypes": [
+    {
+      "id": "roses",
+      "name": "Crimson & Blush Roses",
+      "basePricePerStem": 120,
+      "image": "/images/flowers/rose-bouquets/red-velvet-roses-1.jpg",
+      "colors": [
+        "Crimson velvet",
+        "Blush pink",
+        "Ivory white"
+      ]
+    },
+    {
+      "id": "tulips",
+      "name": "Pink Double Tulips",
+      "basePricePerStem": 150,
+      "image": "/images/flowers/pink-flower-bouquets/pink-double-tulips-1.jpg",
+      "colors": [
+        "Blush pink"
+      ]
+    },
+    {
+      "id": "peonies",
+      "name": "French Pink Peonies",
+      "basePricePerStem": 240,
+      "image": "/images/flowers/pink-flower-bouquets/the-pink-peony-1.jpg",
+      "colors": [
+        "Blush pink"
+      ]
+    },
+    {
+      "id": "chrysanthemums",
+      "name": "White Chrysanthemums",
+      "basePricePerStem": 90,
+      "image": "/images/flowers/white-flower-bouquets/white-chrysanthemums-1.jpg",
+      "colors": [
+        "White"
+      ]
+    },
+    {
+      "id": "carnations",
+      "name": "Pastel Pink Carnations",
+      "basePricePerStem": 95,
+      "image": "/images/flowers/pink-flower-bouquets/pink-carnations-1.jpg",
+      "colors": [
+        "Pastel pink"
+      ]
+    },
+    {
+      "id": "daisies",
+      "name": "White Shasta Daisies",
+      "basePricePerStem": 85,
+      "image": "/images/flowers/white-flower-bouquets/white-daisies-1.jpg",
+      "colors": [
+        "White & gold"
+      ]
+    },
+    {
+      "id": "orchids",
+      "name": "Phalaenopsis Orchids",
+      "basePricePerStem": 260,
+      "image": "/images/flowers/mixed-flowers/orchid-phalaenopsis-1.jpg",
+      "colors": [
+        "White & magenta"
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "id": "petite",
+      "name": "Petite Posy",
+      "stems": 12,
+      "multiplier": 1,
+      "description": "An intimate hand-tied bouquet of 12 freshly harvested blooms."
+    },
+    {
+      "id": "classic",
+      "name": "Signature Classic",
+      "stems": 24,
+      "multiplier": 1.9,
+      "description": "Our most popular bouquet with 24 full blooms and Italian foliage."
+    },
+    {
+      "id": "grande",
+      "name": "Grand Opulence",
+      "stems": 36,
+      "multiplier": 2.8,
+      "description": "A magnificent showstopper of 36 stems designed for grand celebrations."
+    },
+    {
+      "id": "royal",
+      "name": "Royal Imperial",
+      "stems": 50,
+      "multiplier": 3.9,
+      "description": "The ultimate luxury statement with 50 premium stems in gold foil wrap."
+    }
+  ],
+  "arrangementStyles": [
+    {
+      "id": "hand-tied-bouquet",
+      "name": "Hand-Tied French Spiral Bouquet",
+      "price": 0,
+      "description": "Classic spiraled bouquet with layered wrapping parchment and silk ribbon."
+    },
+    {
+      "id": "velvet-hatbox",
+      "name": "Velvet Cylindrical Hatbox Dome",
+      "price": 450,
+      "description": "Sculpted floral dome arranged inside an authentic velvet boutique box with moisture core."
+    },
+    {
+      "id": "willow-basket",
+      "name": "Artisanal Woven Willow Basket",
+      "price": 350,
+      "description": "Arranged inside a split willow basket with moisture foam reservoir."
+    }
+  ],
+  "wrappingPapers": [
+    {
+      "id": "matte-blush",
+      "name": "Matte Parisian Blush",
+      "color": "#F3DCD9",
+      "price": 0
+    },
+    {
+      "id": "luxury-kraft",
+      "name": "Eco Artisanal Kraft",
+      "color": "#B69A66",
+      "price": 0
+    },
+    {
+      "id": "emerald-sage",
+      "name": "Imperial Garden Sage",
+      "color": "#40916C",
+      "price": 100
+    },
+    {
+      "id": "noir-gold",
+      "name": "Haute Noir with Gold Foil",
+      "color": "#1F1A17",
+      "price": 150
+    }
+  ],
+  "ribbons": [
+    {
+      "id": "champagne-gold",
+      "name": "Champagne Silk Ribbon",
+      "color": "#B69A66"
+    },
+    {
+      "id": "dusty-rose",
+      "name": "Dusty Rose Satin",
+      "color": "#C85B78"
+    },
+    {
+      "id": "forest-green",
+      "name": "Forest Green Velvet",
+      "color": "#1E3F20"
+    },
+    {
+      "id": "royal-burgundy",
+      "name": "Royal Burgundy Velvet",
+      "color": "#9E1B32"
+    }
+  ],
+  "greetingCards": [
+    {
+      "id": "botanical-gold",
+      "name": "Embossed Gold Botanical Card",
+      "price": 0
+    },
+    {
+      "id": "pressed-flower",
+      "name": "Handmade Pressed Flower Card",
+      "price": 0
+    },
+    {
+      "id": "wax-sealed-parchment",
+      "name": "Parchment with Wax Seal",
+      "price": 100
+    }
+  ]
+}

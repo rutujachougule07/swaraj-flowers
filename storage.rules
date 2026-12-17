@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isBranchAdmin(branch) {
+      return request.auth != null
+        && request.auth.token.admin == true
+        && request.auth.token.role == 'branch_admin'
+        && request.auth.token.branch == branch
+        && branch in ['goa', 'sangli'];
+    }
+
+    match /uploads/{branch}/{file=**} {
+      allow read: if true;
+      allow write: if isBranchAdmin(branch)
+        && (
+          request.resource == null
+          || (
+            request.resource.size < 10485760
+            && request.resource.contentType.matches('image/.*')
+          )
+        );
+    }
+
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

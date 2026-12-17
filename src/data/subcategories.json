@@ -1,0 +1,38 @@
+[
+  {
+    "id": "mothers-day",
+    "slug": "mothers-day",
+    "name": "Mother's Day",
+    "mainCategory": "other-occasions",
+    "description": "Graceful pink roses, carnations, and lilies to celebrate Mother's Day.",
+    "subtitle": "Mother's Day Blooms",
+    "flowerType": "Occasion Florals",
+    "image": "/images/flowers/pink-flower-bouquets/pink-double-tulips-1.jpg",
+    "branches": ["goa", "sangli"],
+    "catalogRevision": 2
+  },
+  {
+    "id": "fathers-day",
+    "slug": "fathers-day",
+    "name": "Father's Day",
+    "mainCategory": "other-occasions",
+    "description": "Bold sunflowers, orchids, and vibrant arrangements for Father's Day.",
+    "subtitle": "Father's Day Blooms",
+    "flowerType": "Occasion Florals",
+    "image": "/images/flowers/sunflower-bouquets/golden-sunflowers-1.jpg",
+    "branches": ["goa", "sangli"],
+    "catalogRevision": 2
+  },
+  {
+    "id": "teachers-day",
+    "slug": "teachers-day",
+    "name": "Teacher's Day",
+    "mainCategory": "other-occasions",
+    "description": "Appreciation bouquets and fresh floral baskets for Teacher's Day.",
+    "subtitle": "Teacher's Day Blooms",
+    "flowerType": "Occasion Florals",
+    "image": "/images/flowers/rose-bouquets/blush-garden-roses-1.jpg",
+    "branches": ["goa", "sangli"],
+    "catalogRevision": 2
+  }
+]
