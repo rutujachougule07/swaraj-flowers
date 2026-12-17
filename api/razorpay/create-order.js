@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { randomUUID } from 'node:crypto';
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID;
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
@@ -37,6 +38,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Invalid order amount.' });
     }
 
+    const appOrderId = `sw_${randomUUID().replace(/-/g, '')}`;
     const auth = Buffer.from(`${KEY_ID}:${KEY_SECRET}`).toString('base64');
     const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
@@ -47,7 +49,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         amount: Math.round(totalInr * 100),
         currency: 'INR',
-        receipt: `swaraj_${Date.now()}`
+        receipt: appOrderId
       })
     });
 
@@ -58,7 +60,11 @@ export default async function handler(req, res) {
       });
     }
 
-    return res.status(200).json({ keyId: KEY_ID, razorpayOrder });
+    return res.status(200).json({
+      keyId: KEY_ID,
+      order: { id: appOrderId, total: totalInr },
+      razorpayOrder
+    });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Internal server error' });
   }

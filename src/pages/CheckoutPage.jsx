@@ -189,29 +189,22 @@ export const CheckoutPage = () => {
           cardMessage
         })
       });
-      let orderData = null;
-      if (response.ok) {
-        orderData = await response.json();
-      } else if (response.status === 404) {
-        orderData = {
-          keyId: 'rzp_live_UAdwXdHgoJgUzs',
-          order: {
-            id: `local_${Date.now()}`,
-            total: displayTotal
-          },
-          razorpayOrder: {
-            id: '',
-            amount: Math.round(displayTotal * 100),
-            currency: 'INR'
-          },
-          isLocalFallback: true
-        };
-      } else {
-        const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.error || 'Unable to start online payment.');
+      const responseText = await response.text();
+      let orderData;
+      try {
+        orderData = JSON.parse(responseText);
+      } catch {
+        throw new Error('Online payment service is not available on this domain. Please use Cash on Delivery or try again later.');
       }
 
-      if (orderData.order && Math.abs(orderData.order.total - displayTotal) > 0.005) {
+      if (!response.ok) {
+        throw new Error(orderData.error || 'Unable to start online payment.');
+      }
+      if (!orderData.keyId || !orderData.order?.id || !orderData.razorpayOrder?.id) {
+        throw new Error('Payment service returned incomplete order details. Please use Cash on Delivery or try again.');
+      }
+
+      if (Math.abs(orderData.order.total - displayTotal) > 0.005) {
         setAcceptedPricing({ signature: checkoutSignature, order: orderData.order });
         setIsSubmitting(false);
         showToast('Product or delivery prices changed. Review the updated total, then tap Pay again.', 'info');
@@ -246,35 +239,25 @@ export const CheckoutPage = () => {
         theme: { color: '#496b54' },
         handler: async (paymentResponse) => {
           try {
-            let verifiedOrder;
-            if (orderData.isLocalFallback) {
-              verifiedOrder = createOrder({
+            const verificationResponse = await fetch('/api/razorpay/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderId: orderData.order.id, ...paymentResponse })
+            });
+            const verificationData = await verificationResponse.json();
+            if (!verificationResponse.ok) {
+              throw new Error(verificationData.error || 'Payment verification failed.');
+            }
+            const verifiedOrder = recordVerifiedOrder(
+              verificationData.order || {
                 ...orderPayload,
+                id: orderData.order.id,
                 paymentMethod: 'Razorpay (Online)',
                 paymentStatus: 'Paid',
                 razorpayPaymentId: paymentResponse.razorpay_payment_id
-              });
-            } else {
-              const verificationResponse = await fetch('/api/razorpay/verify-payment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ orderId: orderData.order.id, ...paymentResponse })
-              });
-              const verificationData = await verificationResponse.json();
-              if (!verificationResponse.ok) {
-                throw new Error(verificationData.error || 'Payment verification failed.');
-              }
-              verifiedOrder = recordVerifiedOrder(
-                verificationData.order || {
-                  ...orderPayload,
-                  id: orderData.order.id,
-                  paymentMethod: 'Razorpay (Online)',
-                  paymentStatus: 'Paid',
-                  razorpayPaymentId: paymentResponse.razorpay_payment_id
-                },
-                { preserveCart: Boolean(buyNowItem) }
-              );
-            }
+              },
+              { preserveCart: Boolean(buyNowItem) }
+            );
             launchFloralConfetti();
             navigate(`/order-success/${verifiedOrder.id}`);
           } catch (error) {
